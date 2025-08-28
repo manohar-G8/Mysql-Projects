@@ -1,0 +1,157 @@
+mysql> desc hotel;
+ERROR 1146 (42S02): Table 'hotel.hotel' doesn't exist
+mysql> desc guest;
++--------------+--------------+------+-----+---------+----------------+
+| Field        | Type         | Null | Key | Default | Extra          |
++--------------+--------------+------+-----+---------+----------------+
+| guest_id     | int          | NO   | PRI | NULL    | auto_increment |
+| first_name   | varchar(50)  | NO   |     | NULL    |                |
+| last_name    | varchar(100) | NO   | UNI | NULL    |                |
+| phone_number | varchar(20)  | YES  |     | NULL    |                |
++--------------+--------------+------+-----+---------+----------------+
+4 rows in set (0.04 sec)
+
+
+mysql> insert into guest values(2005,'gopal','venna','8019492933');
+Query OK, 1 row affected (0.02 sec)
+
+mysql> insert into guest values(2004,'kamal','guduri','7687902111');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into guest values(2002,'venkatesh','boda','8008465705');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select *from guest;
++----------+------------+-----------+--------------+
+| guest_id | first_name | last_name | phone_number |
++----------+------------+-----------+--------------+
+|     2002 | venkatesh  | boda      | 8008465705   |
+|     2004 | kamal      | guduri    | 7687902111   |
+|     2005 | gopal      | venna     | 8019492933   |
++----------+------------+-----------+--------------+
+3 rows in set (0.00 sec)
+
+mysql> create table rooms(room_id int not null auto_increment primary key,room_number varchar(10) unique not null,room_type varchar(50) not null,capacity int not null,price_per_night decimal(10,2)not null,status enum('available','occupied','maintenance') default 'available');
+Query OK, 0 rows affected (0.08 sec)
+
+mysql> desc rooms;
++-----------------+--------------------------------------------+------+-----+-----------+----------------+
+| Field           | Type                                       | Null | Key | Default   | Extra          |
++-----------------+--------------------------------------------+------+-----+-----------+----------------+
+| room_id         | int                                        | NO   | PRI | NULL      | auto_increment |
+| room_number     | varchar(10)                                | NO   | UNI | NULL      |                |
+| room_type       | varchar(50)                                | NO   |     | NULL      |                |
+| capacity        | int                                        | NO   |     | NULL      |                |
+| price_per_night | decimal(10,2)                              | NO   |     | NULL      |                |
+| status          | enum('available','occupied','maintenance') | YES  |     | available |                |
++-----------------+--------------------------------------------+------+-----+-----------+----------------+
+6 rows in set (0.00 sec)
+
+
+mysql>  insert into rooms values(1010,'308','double bedroom',10,5000.00,'available');
+Query OK, 1 row affected (0.01 sec)
+
+mysql>  insert into rooms values(1011,'309','single bedroom',1,6000.00,'available');
+Query OK, 1 row affected (0.01 sec)
+
+
+mysql>  insert into rooms values(1012,'307','thrible bedroom',5,4000.00,'available');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select *from rooms;
++---------+-------------+-----------------+----------+-----------------+-----------+
+| room_id | room_number | room_type       | capacity | price_per_night | status    |
++---------+-------------+-----------------+----------+-----------------+-----------+
+|    1010 | 308         | double bedroom  |       10 |         5000.00 | available |
+|    1011 | 309         | single bedroom  |        1 |         6000.00 | available |
+|    1012 | 307         | thrible bedroom |        5 |         4000.00 | available |
++---------+-------------+-----------------+----------+-----------------+-----------+
+3 rows in set (0.00 sec)mysql> select *from booking;
+Empty set (0.00 sec)
+
+mysql> desc booking;
++----------------+---------------+------+-----+---------+----------------+
+| Field          | Type          | Null | Key | Default | Extra          |
++----------------+---------------+------+-----+---------+----------------+
+| booking_id     | int           | NO   | PRI | NULL    | auto_increment |
+| guest_id       | int           | NO   | MUL | NULL    |                |
+| room_id        | int           | NO   | MUL | NULL    |                |
+| check_in_date  | date          | NO   |     | NULL    |                |
+| check_out_date | date          | NO   |     | NULL    |                |
+| total_amount   | decimal(10,2) | NO   |     | NULL    |                |
++----------------+---------------+------+-----+---------+----------------+
+6 rows in set (0.01 sec)
+
+mysql> insert into booking values(2006,2005,1012,'2025-07-05','2025-08-06',4000.00);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select *from booking;
++------------+----------+---------+---------------+----------------+--------------+
+| booking_id | guest_id | room_id | check_in_date | check_out_date | total_amount |
++------------+----------+---------+---------------+----------------+--------------+
+|       2006 |     2005 |    1012 | 2025-07-05    | 2025-08-06     |      4000.00 |
++------------+----------+---------+---------------+----------------+--------------+
+1 row in set (0.00 sec)
+
+mysql> insert into booking values(2007,2004,1011,'2025-07-05','2024-09-09',5000.00);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into booking values(2008,2002,1010,'2025-07-05','2024-09-09',6000.00);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> select *from booking;
++------------+----------+---------+---------------+----------------+--------------+
+| booking_id | guest_id | room_id | check_in_date | check_out_date | total_amount |
++------------+----------+---------+---------------+----------------+--------------+
+|       2006 |     2005 |    1012 | 2025-07-05    | 2025-08-06     |      4000.00 |
+|       2007 |     2004 |    1011 | 2025-07-05    | 2024-09-09     |      5000.00 |
+|       2008 |     2002 |    1010 | 2025-07-05    | 2024-09-09     |      6000.00 |
++------------+----------+---------+---------------+----------------+--------------+
+3 rows in set (0.00 sec)
+
+
+mysql> select * from guest;
++----------+------------+-----------+--------------+
+| guest_id | first_name | last_name | phone_number |
++----------+------------+-----------+--------------+
+|     2002 | venkatesh  | boda      | 8008465705   |
+|     2004 | kamal      | guduri    | 7687902111   |
+|     2005 | gopal      | venna     | 8019492933   |
++----------+------------+-----------+--------------+
+3 rows in set (0.00 sec)
+
+mysql> select * from rooms;
++---------+-------------+-----------------+----------+-----------------+-----------+
+| room_id | room_number | room_type       | capacity | price_per_night | status    |
++---------+-------------+-----------------+----------+-----------------+-----------+
+|    1010 | 308         | double bedroom  |       10 |         5000.00 | available |
+|    1011 | 309         | single bedroom  |        1 |         6000.00 | available |
+|    1012 | 307         | thrible bedroom |        5 |         4000.00 | available |
++---------+-------------+-----------------+----------+-----------------+-----------+
+3 rows in set (0.00 sec)
+
+mysql> select rooms where room_id='1010';
+ERROR 1054 (42S22): Unknown column 'rooms' in 'field list'
+mysql> select * from rooms where room_id='1010';
++---------+-------------+----------------+----------+-----------------+-----------+
+| room_id | room_number | room_type      | capacity | price_per_night | status    |
++---------+-------------+----------------+----------+-----------------+-----------+
+|    1010 | 308         | double bedroom |       10 |         5000.00 | available |
++---------+-------------+----------------+----------+-----------------+-----------+
+1 row in set (0.00 sec)
+
+mysql> select * from rooms where room_id='1011';
++---------+-------------+----------------+----------+-----------------+-----------+
+| room_id | room_number | room_type      | capacity | price_per_night | status    |
++---------+-------------+----------------+----------+-----------------+-----------+
+|    1011 | 309         | single bedroom |        1 |         6000.00 | available |
++---------+-------------+----------------+----------+-----------------+-----------+
+1 row in set (0.00 sec)
+
+mysql> select * from rooms where room_id='1012';
++---------+-------------+-----------------+----------+-----------------+-----------+
+| room_id | room_number | room_type       | capacity | price_per_night | status    |
++---------+-------------+-----------------+----------+-----------------+-----------+
+|    1012 | 307         | thrible bedroom |        5 |         4000.00 | available |
++---------+-------------+-----------------+----------+-----------------+-----------+
+1 row in set (0.00 sec)
